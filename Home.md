@@ -1,50 +1,43 @@
 # Genotype-phenotype Association Pipeline Wiki
 
-## Methods
+- [1. Methods](#methods)
+- [2. Tutorial](#tutorial)
+  - [2.1 Environment/Prerequisite Packages](#environmentprerequisite-packages)
+  - [2.2 Prepare Input](#prepare-input)
+  - [2.3 Run the Pipeline](#run-the-pipeline)
+  - [2.4 Parameter Selection](#parameter-selection)
+- [3. Utility Programs](#utility-programs)
+- [4. Quickstart](#quickstart)
+
+
+## 1. Methods
 <p align="left"><img src="https://github.com/user-attachments/assets/b5b16e3d-4cb6-4c51-bec0-618a72773e1f" height="256" /></p>
 
 Please refer to the [Publication](https://cell.com/XXX) for detailed methods.
 
-
-## Catalog
-- [Tutorial](#tutorial)
-  - [Environment/Prerequisite Packages](#environmentprerequisite-packages)
-  - [Prepare Input](#prepare-input)
-  - [Run the Pipeline](#run-the-pipeline)
-  - [Parameter Selection](#parameter-selection)
-- [Quickstart](#quickstart)
-- [Utility Programs](#utility-programs)
-
-
-## Tutorial
+## 2. Tutorial
 This tutorial will guide you through setting up the environment, preparing input data, running the pipeline, and selecting parameters.
 
-### Environment/Prerequisite Packages
+### 2.1 Environment/Prerequisite Packages
 
 Before running the pipeline, ensure you have the following dependencies installed:
 
-### Prepare Input
-You will need two inputs:
+### 2.2 Prepare Input
+You will need two types of input: **genotype data** (proteins encoded by the genomes of interest) and **phenotype data** (a tab-delimited metadata matrix)
 
-#### 1) Proteome fasta files
-Each sequence should be renamed as $${\color{blue}genomeID}$$ | $${\color{green}proteinID}$$
+
+
+#### 2) Genotype
+Firstly, aquire the fasta files that contains the proteins of genomes of interest. The proteins within those .faa files needed to be named as sequence should be renamed as $${\color{blue}genomeID}$$ | $${\color{green}proteinID}$$
+
+Then both the .faa files and the sequences within these files will needed to be renamed 
+The pipeline requires these protein sequences in those faa to be renamed following genomeID proteinID
+Each 
+
 This can be automatically formatted by the `gephe_preprocess` utility program included in this method.
 
-#### 2) Metadata (tab-delimited)
-- **First column:** `taxon_oid`, a unique identifier for each taxon that matches the $${\color{blue}genomeID}$$ in the corresponding `.faa` file.  
-- **Second column:** `filepath`, the path to the corresponding `.faa` file for each taxon.  
-- **Phenotype column:** A user-defined column name, which can be placed in any position after the `taxon_oid` and `filepath` columns. This column should contain any phenotypic information associated with each taxon, such as growth rate or antibiotic resistance. The name of this column will be used as a variable for pipeline input.
-- **Additional columns:** Any other columns are optional.
 
-Example: 
-The metadata for samples exhibiting the phenotype for which the genetic determinants are being identified.
-For example, if you’re looking for mouse-specific colonization factors, you could select the rows with values being `0` in the `is_mouse` column.
-![Screenshot 2025-02-03 at 18 06 49](https://github.com/user-attachments/assets/dd869a94-8177-4f51-a227-b905fbb8b81d)
-
-
-
-
-### Run the Pipeline
+### 2.3 Run the Pipeline
 To execute the pipeline, use the following command:
 ```bash
 
@@ -93,10 +86,17 @@ OPTIONS:
 ```
 Additional configuration options can be found in the documentation.
 
-### Parameter Selection
+### 2.4 Parameter Selection
 Choosing the right parameters is crucial for optimal results. We provide a set of recommended parameters in the [Wiki](./wiki) and the supplementary material of the [Paper].
 
-## Quickstart
+
+## 3. Utility Programs
+The pipeline includes additional utility scripts to help with:
+- Data preprocessing
+- Statistical analysis
+- Visualization of results
+
+## 4. Quickstart
 For a quick test, you can use the provided **motility dataset**:
 
 To be developed....
@@ -108,10 +108,3 @@ python run_pipeline.py --input test_data.csv --output results/
 ```
 -->
 
-## Utility Programs
-The pipeline includes additional utility scripts to help with:
-- Data preprocessing
-- Statistical analysis
-- Visualization of results
-
-For more details, see the [Utility Programs](./wiki/utility-programs) section.
