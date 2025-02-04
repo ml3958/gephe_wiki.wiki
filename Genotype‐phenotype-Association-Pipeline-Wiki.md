@@ -1,5 +1,3 @@
-# Genotype-phenotype Association Pipeline Wiki
-
 - [1. Methods](#1-methods)
 - [2. Tutorial](#2-tutorial)
   - [2.1 Environment/Prerequisite Packages](#21-environmentprerequisite-packages)
@@ -12,22 +10,22 @@
 - [4. Quickstart](#4-quickstart)
 
 
-## 1. Methods
+# 1. Methods
 <p align="left"><img src="https://github.com/user-attachments/assets/b5b16e3d-4cb6-4c51-bec0-618a72773e1f" height="256" /></p>
 
 Please refer to the [paper](https://cell.com/XXX) for detailed methods.
 
-## 2. Tutorial
+# 2. Tutorial
 This tutorial will guide you through setting up the environment, preparing input data, running the pipeline, and selecting parameters.
 
-### 2.1 Environment/Prerequisite Packages
+## 2.1 Environment/Prerequisite Packages
 
 Before running the pipeline, ensure you have the following [dependencies](https://github.com/ml3958/gephe/blob/main/environment.yml) installed.
 
-### 2.2 Prepare Input
+## 2.2 Prepare Input
 You will need two types of input: **genotype data** (proteins encoded by the genomes of interest) and **phenotype data** (a tab-delimited metadata matrix)
 
-#### 2.2.1 Phenotype matrix
+### 2.2.1 Phenotype matrix
 Tab-delimited matrix that contains the below columns:
 - **First column:** `taxon_oid`, a unique identifier for each taxon that matches the $${\color{blue}genomeID}$$ in the corresponding `.faa` file.  
 - **Second column:** `filepath`, the path to the corresponding `.faa` file for each taxon.  
@@ -48,11 +46,11 @@ The following is an example of a metadata matrix, where the is_mouse column cont
 | MGBC_HQ17467  | /mnt/data1/menghanliu/data/microbial_genomes/MGBC/MGBC-faa_26640_corrected/MGBC_HQ17467.faa            | Mouse     | 1        |
 
 
-#### 2.2.2 Genotype
+### 2.2.2 Genotype
 Firstly, aquire the fasta files that contains the proteins of genomes of interest. The pipeline requires proteins within those .faa files needed to be named as sequence should be renamed as $${\color{blue}genomeID}$$ | $${\color{green}proteinID}$$. This step can be achieved by the `gephe_preprocess` utility command (refers to the [3. Utility Programs](#3-utility-programs) section).
 
 
-### 2.3 Run the Pipeline
+## 2.3 Run the Pipeline
 To execute the pipeline, use the following command:
 ```
 gephe COMMAND [Options] <metadata> <metadata_pos> <phenotype_colname> <alignment_dir> <result_dir>
@@ -105,41 +103,32 @@ OPTIONS:
   COMMAND module:
     -m, --module_n 	# of modules  <default: 20>
 ```
-Choosing the right parameters is crucial for optimal results. Rationale for selecting the default values for the critical parameters are described in the [paper](https://cell.com/XXX), where we find our results are robust against choosing varying parameters i.e., ALIGNMENT_QUERY_COVERAGE. Users are encouraged to experiment with different parameter settings to observe how results change and to identify experimentally validated targets.
 
-- 
-#### 2.4.2 Association
-- **Association method:** Statistical correlation between proteins and phenotype traits
+# 2.4 Parameters
+Choosing the right parameters is crucial for optimal results. Rationale for the default values for the critical parameters are described in the [paper](https://cell.com/XXX), where we show our results are robust against choosing varying parameters i.e., `ALIGNMENT_QUERY_COVERAGE`. We encourage users to experiment with different parameter settings to identify the most robust hits that are invariant to parameter selections. 
 
-#### 2.4.3 POG (Phylogenetic Orthologous Groups)
-- **Select Proteins:**
-  - Cutoff: `[1%]`
-- **POGs Clustering:**
-  - MCL Inflation Parameter: `[MCL_I = 4]`
-- **POG Phylogenetic Profile:**
-  - Mode: `[binary and quantitative]`
-  - Default: `binary`
-
-#### 2.4.4 Module
+Here are additional description on some of parameters:
+- `-t, --top_perc`: top percentage (%) with maximum mutual information z-score as the phenotype-conferring proteins <default: 0.2>
+- `-i, --mcl_i`: MCL inflation parameter, a larger value correspond to smaller protein ortholog groups (POG) <default: 1.4>, refers to [mcl](https://www.micans.org/mcl/)
+- `-b, --pp_bc`: the minimum proportion of proteins in a given POG that must be hits of a specific protein for it to be considered homologous to the POG. <default: 0.5>
+- `-f, --pog_frac`  fraction of proteins as representatice sequence during POG functional annotation   <default: 1>
+- `-m, --module_n`  number of modules to generate among the POGs <default: 20>
 - **Co-cluster settings:**
   - `[K_min] = 10% percentile POG count`
   - `[K_max] = 60% percentile POG count`
   - `[K_step] = 10% percentile POG count`
   - `[k_times] = 20`
-- **Module clustering:**
-  - `[Module count] = 20`
 
-
-## 3. Utility Programs
+# 3. Utility Programs
 The pipeline includes additional utility scripts to help with:
-### 3.1 gephe_preprocess
-### 3.2 build_db.sh
-### query_protein_in_proteome.sh
+## 3.1 gephe_preprocess
+## 3.2 build_db.sh
+## query_protein_in_proteome.sh
 
 
 - Visualization of results
 
-## 4. Quickstart
+# 4. Quickstart
 For a quick test, you can use the provided **motility dataset**:
 
 To be developed....
