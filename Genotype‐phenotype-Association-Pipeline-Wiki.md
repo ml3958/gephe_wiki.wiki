@@ -16,7 +16,7 @@
 Please refer to the [paper](https://cell.com/XXX) for detailed methods.
 
 # 2. Tutorial
-This tutorial will guide you through setting up the environment, preparing input data, running the pipeline, and selecting parameters.
+This tutorial will guide you through setting up the environment, preparing input data, running the pipeline, and selecting parameters. In the original paper on genotype-habitat colonization, we used the terms colonization factors and colonization modules. However, in this tutorial, we will use protein orthogroup (POG) to refer to these factors in a more generalized manner, as the pipeline can be applied to phenotypes beyond colonization.
 
 ## 2.1 Environment/Prerequisite Packages
 
@@ -104,7 +104,7 @@ OPTIONS:
     -m, --module_n 	# of modules  <default: 20>
 ```
 
-# 2.4 Parameters
+## 2.4 Parameters
 Choosing the right parameters is crucial for optimal results. Rationale for the default values for the critical parameters are described in the [paper](https://cell.com/XXX), where we show our results are robust against choosing varying parameters i.e., `ALIGNMENT_QUERY_COVERAGE`. We encourage users to experiment with different parameter settings to identify the most robust hits that are invariant to parameter selections. 
 
 Here are additional description on some of parameters:
@@ -121,12 +121,36 @@ Here are additional description on some of parameters:
 
 # 3. Utility Programs
 The pipeline includes additional utility scripts to help with:
-## 3.1 gephe_preprocess
-## 3.2 build_db.sh
-## query_protein_in_proteome.sh
+### 3.1 gephe_preprocess
+**SYNTAX:**
+```
+gephe_preprocess [Options] <input_dir> <output_dir> <genome_prefix>
+```
+**EXAMPLE:**
+```
+gephe_preprocess faa/ faa_corrected/ 'mygenome'
+```
+This will create the following files:
+1) `genome.dic` – Two columns: new genome ID and corresponding original file names.
+2) `mygenome[X].faa` – New faa file, where proteins are renamed as `mygenome[X]|p[Y]`.
+3) `mygenome[X].proteindic` – Mapping of new protein names to original ones.
 
+### 3.2 build_db.sh
+**SYNTAX:**
+```
+build_db.sh <paths_to_input_files>
+```
+**EXAMPLE:**
+```bash
+build_db.sh input_path.txt
+```
+This program looks for a column named `filepath` from `input_path.txt` and copies the files accordingly.
 
-- Visualization of results
+### 3.3 query_protein_in_proteome.sh
+**SYNTAX:**
+```bash
+query_protein_in_proteome.sh ${pog_proteins} ${dir_output}/${prefix_gem}.dmnd $metadata_gem  ${prefix_gem} ${dir_output} 1000000  >${prefix_gem}.out 2>${prefix_gem}.err
+```
 
 # 4. Quickstart
 For a quick test, you can use the provided **motility dataset**:
