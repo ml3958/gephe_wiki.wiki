@@ -16,7 +16,7 @@
 Please refer to the [paper](https://cell.com/XXX) for detailed methods.
 
 # 2. Tutorial
-This tutorial will guide you through setting up the environment, preparing input data, running the pipeline, and selecting parameters. In the original paper on genotype-habitat colonization, we used the terms colonization factors and colonization modules. However, in this tutorial, we will use protein orthogroup (POG) to refer to these factors in a more generalized manner, as the pipeline can be applied to phenotypes beyond colonization.
+This tutorial will guide you through setting up the environment, preparing input data, running the pipeline, and selecting parameters. In the original paper on genotype-habitat colonization, we used the terms **colonization factors** and **colonization modules**. However, in this tutorial, we will use **protein orthogroups (POGs)** to refer to these factors in a more generalized manner, as the pipeline can be applied to phenotypes beyond colonization.
 
 ## 2.1 Environment/Prerequisite Packages
 
