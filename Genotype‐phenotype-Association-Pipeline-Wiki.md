@@ -49,6 +49,7 @@ The following is an example of a metadata matrix, where the is_mouse column cont
 ### 2.2.2 Genotype
 Firstly, aquire the fasta files that contains the proteins of genomes of interest. The pipeline requires proteins within those .faa files needed to be named as sequence should be renamed as $${\color{blue}genomeID}$$ | $${\color{green}proteinID}$$. This step can be achieved by the `gephe_preprocess` utility command (refers to the [3. Utility Programs](#3-utility-programs) section).
 
+[Here](https://github.com/ml3958/gephe/blob/main/html/gem42201.faa) is an example genotype input.
 
 ## 2.3 Run the Pipeline
 To execute the pipeline, use the following command:
